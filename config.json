@@ -14,15 +14,15 @@
       },
       {
         "type": "https",
-        "tag": "doh-google",
-        "server": "8.8.8.8",
+        "tag": "doh-cloudflare",
+        "detour": "proxy",
+        "server": "1.1.1.1",
         "server_port": 443,
         "path": "/dns-query",
         "tls": {
           "enabled": true,
-          "server_name": "dns.google"
-        },
-        "detour": "免流"
+          "server_name": "cloudflare-dns.com"
+        }
       },
       {
         "type": "mdns",
@@ -44,10 +44,10 @@
       },
       {
         "clash_mode": "Global",
-        "server": "doh-google"
+        "server": "doh-cloudflare"
       }
     ],
-    "final": "dns-direct",
+    "final": "doh-cloudflare",
     "strategy": "prefer_ipv4"
   },
   "inbounds": [
@@ -94,6 +94,12 @@
       "server": "10.0.0.200",
       "server_port": 80,
       "android_network_tcp": "ctwap"
+    },
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": ["免流"],
+      "default": "免流"
     },
     {
       "type": "direct",
